@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون علوم تجربی پایه نهم — طراح: مهندس رحمانی</title>
+<style>
+:root{--blue:#2563eb;--indigo:#4f46e5;--green:#059669;--red:#dc2626;--slate:#64748b;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{background:#050a14;}
+body{
+  font-family:Tahoma,"Segoe UI",Arial,sans-serif;
+  min-height:100vh;padding:18px 14px 40px;color:#1e293b;
+  position:relative;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 70% 50% at 12% 0%,rgba(37,99,235,.38),transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 8%,rgba(124,58,237,.32),transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 110%,rgba(6,182,212,.26),transparent 65%),
+    #050a14;
+  background-attachment:fixed;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(circle at 50% 35%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(circle at 50% 35%,#000 0%,transparent 78%);
+}
+body::after{
+  content:'';position:fixed;z-index:0;pointer-events:none;
+  width:520px;height:520px;border-radius:50%;top:-160px;right:-120px;
+  background:radial-gradient(circle,rgba(59,130,246,.45),transparent 70%);
+  filter:blur(70px);animation:orbFloat 16s ease-in-out infinite alternate;
+}
+@keyframes orbFloat{from{transform:translate(0,0) scale(1);}to{transform:translate(-120px,120px) scale(1.25);}}
+.wrap{max-width:840px;margin:0 auto;position:relative;z-index:1;}
+.card{
+  background:#fff;border-radius:24px;padding:26px 22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#2563eb,#7c3aed,#06b6d4);
+}
+.hidden{display:none !important;}
+.brand{text-align:center;margin-bottom:22px;}
+.brand h1{font-size:19px;margin:0 0 8px;color:#0f172a;letter-spacing:.2px;}
+.brand p{margin:0;font-size:13px;color:var(--slate);line-height:1.9;}
+.badge{
+  display:inline-block;margin-top:12px;padding:7px 18px;border-radius:999px;
+  background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;
+  font-size:13px;font-weight:bold;box-shadow:0 6px 18px rgba(37,99,235,.4);
+}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:13px;margin-bottom:6px;color:#334155;font-weight:bold;}
+.field input{
+  width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:12px;
+  font-family:inherit;font-size:14px;outline:none;transition:.2s;background:#f8fafc;
+}
+.field input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.12);}
+.btn{
+  width:100%;padding:14px;border:none;border-radius:14px;
+  background:linear-gradient(90deg,#2563eb,#4f46e5);color:#fff;
+  font-family:inherit;font-size:15px;font-weight:bold;cursor:pointer;
+  transition:.2s;box-shadow:0 8px 22px rgba(37,99,235,.35);
+}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0);}
+.btn.ghost{background:#f1f5f9;color:#334155;box-shadow:none;}
+.err{color:var(--red);font-size:13px;text-align:center;margin-top:12px;min-height:18px;}
+.note{
+  background:#eff6ff;border-right:4px solid var(--blue);border-radius:10px;
+  padding:12px 14px;font-size:12.5px;color:#1e40af;line-height:1.9;margin-top:18px;
+}
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-radius:16px;padding:12px 16px;margin-bottom:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.stu{font-size:12.5px;color:#475569;}
+.stu b{color:#0f172a;}
+.timer{
+  font-family:"Courier New",monospace;font-size:22px;font-weight:bold;
+  color:#0f172a;background:#f1f5f9;border-radius:12px;padding:6px 16px;
+  min-width:110px;text-align:center;letter-spacing:1px;
+}
+.timer.warn{color:#fff;background:var(--red);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.progress-wrap{margin:6px 0 18px;}
+.progress-text{font-size:12.5px;color:#475569;margin-bottom:8px;text-align:center;}
+.progress-track{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;}
+.progress-fill{
+  height:100%;width:5%;background:linear-gradient(90deg,#2563eb,#7c3aed);
+  border-radius:999px;transition:width .3s;
+}
+.q{border:2px solid #eef2f7;border-radius:16px;padding:16px;margin-bottom:16px;background:#fbfcfe;}
+.q-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.q-num{background:#1e293b;color:#fff;font-size:12px;padding:4px 12px;border-radius:999px;}
+.q-tag{font-size:11px;padding:4px 10px;border-radius:999px;background:#f1f5f9;color:#475569;}
+.q-text{font-size:14.5px;line-height:2;margin:0 0 12px;color:#0f172a;}
+.options{display:flex;flex-direction:column;gap:9px;}
+.opt{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;
+  border:2px solid #e2e8f0;border-radius:12px;background:#fff;
+  cursor:pointer;font-size:14px;transition:.15s;line-height:1.8;
+}
+.opt:hover{border-color:#93c5fd;background:#f0f9ff;}
+.opt input{accent-color:var(--blue);width:17px;height:17px;cursor:pointer;flex-shrink:0;}
+.opt.sel{border-color:var(--blue);background:#eff6ff;}
+.nav{display:flex;gap:12px;margin-top:6px;}
+.nav .btn{flex:1;}
+.score-box{text-align:center;padding:22px 0 8px;}
+.score-circle{
+  width:150px;height:150px;border-radius:50%;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;
+  box-shadow:0 14px 40px rgba(37,99,235,.45);
+}
+.score-circle .num{font-size:44px;font-weight:bold;line-height:1;}
+.score-circle .of{font-size:12px;opacity:.85;margin-top:6px;}
+.rows{margin-top:18px;border-top:1px dashed #e2e8f0;padding-top:14px;}
+.row{display:flex;justify-content:space-between;padding:11px 4px;font-size:13.5px;border-bottom:1px solid #f1f5f9;}
+.row:last-child{border:none;}
+.row b{color:#0f172a;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= صفحهٔ شروع ================= -->
+  <div id="startScreen" class="card">
+    <div class="brand">
+      <h1>آزمون علوم تجربی پایهٔ نهم</h1>
+      <p>فصل‌های ۱ تا ۷ &nbsp;|&nbsp; ۲۰ سؤال &nbsp;|&nbsp; مدت زمان: ۲۰ دقیقه</p>
+      <div class="badge">طراح: مهندس رحمانی</div>
+    </div>
+
+    <div class="field">
+      <label for="fname">نام</label>
+      <input id="fname" type="text" placeholder="نام خود را وارد کنید" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="lname">نام خانوادگی</label>
+      <input id="lname" type="text" placeholder="نام خانوادگی خود را وارد کنید" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="cls">نام کلاس</label>
+      <input id="cls" type="text" placeholder="مثلاً ۹ / ۲" autocomplete="off">
+    </div>
+
+    <button class="btn" id="startBtn">شروع آزمون</button>
+    <div class="err" id="errMsg"></div>
+
+    <div class="note">
+      <b>نکته:</b> پس از شروع آزمون، زمان‌سنج فعال می‌شود.
+      سؤالات یکی‌یکی نمایش داده می‌شوند و می‌توانید بین آن‌ها جابه‌جا شوید.
+      در صورت خروج از صفحهٔ آزمون، تعداد آن ثبت می‌شود.
+    </div>
+  </div>
+
+  <!-- ================= صفحهٔ آزمون ================= -->
+  <div id="quizScreen" class="hidden">
+    <div class="topbar">
+      <div class="stu">
+        آزمون‌دهنده: <b id="stuName">—</b> &nbsp;|&nbsp; کلاس: <b id="stuClass">—</b>
+      </div>
+      <div class="timer" id="timer">۲۰:۰۰</div>
+    </div>
+
+    <div class="card">
+      <div class="brand" style="margin-bottom:16px">
+        <h1>آزمون علوم تجربی پایهٔ نهم</h1>
+        <div class="badge">طراح: مهندس رحمانی</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-text" id="progressBar">سؤال ۱ از ۲۰</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div id="questions"></div>
+
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">قبلی</button>
+        <button class="btn" id="nextBtn">سؤال بعدی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= صفحهٔ کارنامه ================= -->
+  <div id="resultScreen" class="card hidden">
+    <div class="brand">
+      <h1>کارنامهٔ آزمون علوم تجربی پایهٔ نهم</h1>
+      <div class="badge">طراح: مهندس رحمانی</div>
+    </div>
+
+    <div class="score-box">
+      <div class="score-circle">
+        <div class="num" id="finalScore">۰</div>
+        <div class="of">از ۲۰</div>
+      </div>
+    </div>
+
+    <div class="rows">
+      <div class="row"><span>نام و نام خانوادگی</span><b id="rName">—</b></div>
+      <div class="row"><span>نام کلاس</span><b id="rClass">—</b></div>
+      <div class="row"><span>مدت زمان صرف‌شده</span><b id="rTime">—</b></div>
+      <div class="row"><span>تعداد خروج از صفحهٔ آزمون</span><b id="rExit">—</b></div>
+      <div class="row"><span>نمرهٔ نهایی</span><b id="rScore">—</b></div>
+    </div>
+
+    <div class="note" id="rNote"></div>
+
+    <button class="btn ghost" style="margin-top:16px" onclick="location.reload()">آزمون جدید</button>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   نمودار سرعت - زمان
+   ========================================================= */
+const GRAPH_SVG = `
+<svg viewBox="0 0 360 250" width="100%" style="max-width:400px;display:block;margin:8px auto 14px">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <line x1="60" y1="60"  x2="310" y2="60"  stroke="#cbd5e1" stroke-dasharray="5 5"/>
+  <line x1="60" y1="135" x2="310" y2="135" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+  <line x1="140" y1="60" x2="140" y2="210" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+  <line x1="220" y1="60" x2="220" y2="210" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+  <line x1="60" y1="210" x2="335" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="60" y1="210" x2="60"  y2="30"  stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+  <polyline points="60,210 140,60 220,60 300,210" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="60"  cy="210" r="4" fill="#2563eb"/>
+  <circle cx="140" cy="60"  r="4" fill="#2563eb"/>
+  <circle cx="220" cy="60"  r="4" fill="#2563eb"/>
+  <circle cx="300" cy="210" r="4" fill="#2563eb"/>
+  <text x="60"  y="228" font-size="12" text-anchor="middle" fill="#334155">0</text>
+  <text x="140" y="228" font-size="12" text-anchor="middle" fill="#334155">2</text>
+  <text x="220" y="228" font-size="12" text-anchor="middle" fill="#334155">4</text>
+  <text x="300" y="228" font-size="12" text-anchor="middle" fill="#334155">6</text>
+  <text x="50" y="214" font-size="12" text-anchor="end" fill="#334155">0</text>
+  <text x="50" y="139" font-size="12" text-anchor="end" fill="#334155">5</text>
+  <text x="50" y="64"  font-size="12" text-anchor="end" fill="#334155">10</text>
+  <text x="335" y="245" font-size="12" text-anchor="end" fill="#334155">زمان (ثانیه)</text>
+  <text x="8"   y="20"  font-size="12" fill="#334155">سرعت (m/s)</text>
+</svg>`;
+
+/* =========================================================
+   شکل اتم سدیم
+   ========================================================= */
+const ATOM_SVG = `
+<svg viewBox="0 0 320 320" width="100%" style="max-width:300px;display:block;margin:8px auto 14px">
+  <circle cx="160" cy="160" r="85"  fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="160" cy="160" r="125" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="160" cy="160" r="150" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="160" cy="160" r="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="160" y="156" font-size="12" text-anchor="middle" fill="#92400e">۱۱ p⁺</text>
+  <text x="160" y="174" font-size="12" text-anchor="middle" fill="#92400e">۱۲ n</text>
+  <circle cx="160" cy="75"  r="5" fill="#2563eb"/>
+  <circle cx="160" cy="245" r="5" fill="#2563eb"/>
+  <circle cx="285"   cy="160"   r="5" fill="#2563eb"/>
+  <circle cx="248.4" cy="71.6"  r="5" fill="#2563eb"/>
+  <circle cx="160"   cy="35"    r="5" fill="#2563eb"/>
+  <circle cx="71.6"  cy="71.6"  r="5" fill="#2563eb"/>
+  <circle cx="35"    cy="160"   r="5" fill="#2563eb"/>
+  <circle cx="71.6"  cy="248.4" r="5" fill="#2563eb"/>
+  <circle cx="160"   cy="285"   r="5" fill="#2563eb"/>
+  <circle cx="248.4" cy="248.4" r="5" fill="#2563eb"/>
+  <circle cx="290" cy="85" r="5" fill="#dc2626"/>
+  <line x1="285" y1="78" x2="252" y2="52" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="248" y="46" font-size="11" text-anchor="end" fill="#dc2626">لایهٔ ظرفیت</text>
+</svg>`;
+
+/* =========================================================
+   ۲۰ سؤال — کاملاً منطبق با کتاب علوم تجربی پایهٔ نهم
+   ========================================================= */
+const QUESTIONS = [
+  /* ---------- فصل ۱ ---------- */
+  {
+    chapter:'فصل ۱',
+    text:'کدام گزینه دربارهٔ «عنصر» درست است؟',
+    options:[
+      'از یک نوع اتم تشکیل شده است',
+      'از دو یا چند نوع اتم تشکیل شده است',
+      'همیشه از دو نوع ماده ساخته شده است',
+      'با روش‌های فیزیکی به مواد ساده‌تر تجزیه می‌شود'
+    ],
+    answer:0
+  },
+  /* ---------- فصل ۲ ---------- */
+  {
+    chapter:'فصل ۲',
+    text:'با توجه به شکل زیر، اتم سدیم در لایهٔ ظرفیت خود چند الکترون دارد؟',
+    svg: ATOM_SVG,
+    options:['۱ الکترون','۲ الکترون','۳ الکترون','۸ الکترون'],
+    answer:0
+  },
+  {
+    chapter:'فصل ۲',
+    text:'کدام‌یک از ترکیب‌های زیر دارای پیوند یونی است؟',
+    options:['HCl','NaCl','H₂O','CH₄'],
+    answer:1
+  },
+  {
+    chapter:'فصل ۲',
+    text:'در کدام‌یک از موارد زیر، تعداد الکترون‌های اشتراک‌گذاشته‌شده بین دو اتم بیش از بقیه است؟',
+    options:['H₂','O₂','N₂','Cl₂'],
+    answer:2
+  },
+  /* ---------- فصل ۳ ---------- */
+  {
+    chapter:'فصل ۳',
+    text:'کدام‌یک از موارد زیر یک سوخت فسیلی نیست؟',
+    options:['نفت','گاز طبیعی','زغال‌سنگ','گاز هیدروژن'],
+    answer:3
+  },
+  {
+    chapter:'فصل ۳',
+    text:'کدام گزینه دربارهٔ چرخهٔ کربن در طبیعت درست است؟',
+    options:[
+      'کربن فقط در هواکره وجود دارد و در سنگ‌کره یافت نمی‌شود',
+      'گیاهان با فتوسنتز، کربن دی‌اکسید هوا را جذب و به مواد آلی تبدیل می‌کنند',
+      'چرخهٔ کربن هیچ ارتباطی با سوختن سوخت‌های فسیلی ندارد',
+      'کربن فقط از طریق تنفس جانوران وارد هواکره می‌شود'
+    ],
+    answer:1
+  },
+  {
+    chapter:'فصل ۳',
+    text:'گاز طبیعی (متان) در حضور اکسیژن می‌سوزد و گرما و نور تولید می‌کند. کدام گزینه دربارهٔ این فرایند درست است؟',
+    options:[
+      'یک تغییر شیمیایی است؛ پیوندهای مولکول‌های واکنش‌دهنده شکسته و پیوندهای جدید تشکیل می‌شود',
+      'یک تغییر فیزیکی است؛ زیرا فقط حالت ماده تغییر می‌کند',
+      'در این فرایند هیچ انرژی آزاد نمی‌شود',
+      'محصول این واکنش فقط کربن دی‌اکسید است'
+    ],
+    answer:0
+  },
+  /* ---------- فصل ۴ ---------- */
+  {
+    chapter:'فصل ۴',
+    text:'دوچرخه‌سواری مسافت ۱۰۰ متر را در مدت ۲۰ ثانیه می‌پیماید. تندی متوسط او چند متر بر ثانیه است؟',
+    options:['۲','۵','۱۰','۲۰'],
+    answer:1
+  },
+  {
+    chapter:'فصل ۴',
+    text:'خودرویی مسیر ۲ کیلومتری را در ۸۰ ثانیه طی می‌کند. تندی متوسط آن چند متر بر ثانیه است؟',
+    options:['۲۵','۲٫۵','۲۵۰','۰٫۰۲۵'],
+    answer:0
+  },
+  {
+    chapter:'فصل ۴',
+    text:'متحرکی روی مسیر دایره‌ای‌شکل به شعاع ۱ متر حرکت کرده و دوباره به نقطهٔ آغاز حرکت می‌رسد. کدام گزینه درست است؟',
+    options:[
+      'جابه‌جایی صفر و مسافت پیموده‌شده برابر محیط دایره است',
+      'جابه‌جایی برابر قطر دایره و مسافت صفر است',
+      'جابه‌جایی و مسافت هر دو صفر هستند',
+      'جابه‌جایی و مسافت هر دو برابر محیط دایره هستند'
+    ],
+    answer:0
+  },
+  /* ---------- فصل ۵ ---------- */
+  {
+    chapter:'فصل ۵',
+    text:'واحد اندازه‌گیری نیرو در دستگاه بین‌المللی یکاها (SI) کدام است؟',
+    options:['ژول','وات','نیوتون','پاسکال'],
+    answer:2
+  },
+  {
+    chapter:'فصل ۵',
+    text:'به جسمی به جرم ۴ کیلوگرم نیروی خالص ۱۲ نیوتون وارد می‌شود. شتاب حرکت جسم چند متر بر مجذور ثانیه است؟',
+    options:['۳','۸','۱۶','۴۸'],
+    answer:0
+  },
+  {
+    chapter:'فصل ۵',
+    text:'جسمی به جرم ۵ کیلوگرم را در نظر بگیرید. وزن این جسم روی سطح زمین (با g = ۱۰ N/kg) چند نیوتون است؟',
+    options:['۵','۱۰','۵۰','۰٫۵'],
+    answer:2
+  },
+  /* ---------- فصل ۵ (جایگزین مادهٔ خالص) ---------- */
+  {
+    chapter:'فصل ۵',
+    text:'کدام گزینه بیانگر قانون دوم نیوتون است؟',
+    options:[
+      'نیروی خالص وارد بر جسم برابر حاصل‌ضرب جرم جسم در شتاب آن است',
+      'هر جسم تا زمانی که نیروی خالصی بر آن وارد نشود، در حالت سکون یا حرکت با سرعت ثابت می‌ماند',
+      'برای هر عمل، عکس‌العملی برابر و در جهت مخالف وجود دارد',
+      'شتاب جسم با جرم آن نسبت مستقیم دارد'
+    ],
+    answer:0
+  },
+  /* ---------- فصل ۶ ---------- */
+  {
+    chapter:'فصل ۶',
+    text:'در کدام نوع مرز ورقه‌های زمین‌ساخت، پشته‌های میان‌اقیانوسی تشکیل می‌شود؟',
+    options:['مرز واگرا','مرز همگرا','مرز امتدادلغز','مرز فرورانشی'],
+    answer:0
+  },
+  {
+    chapter:'فصل ۶',
+    text:'کدام‌یک از موارد زیر از شواهد جابه‌جایی قاره‌ها نیست؟',
+    options:[
+      'تشابه فسیل‌های یافت‌شده در قاره‌های دور از هم',
+      'تطابق شکل سواحل قاره‌ها',
+      'وجود آثاری از یخچال‌های قدیمی در قاره‌های گرم‌سیری',
+      'یکسان بودن ترکیب شیمیایی جو در همهٔ قاره‌ها'
+    ],
+    answer:3
+  },
+  /* ---------- فصل ۷ ---------- */
+  {
+    chapter:'فصل ۷',
+    text:'کدام گزینه دربارهٔ فسیل‌ها درست است؟',
+    options:[
+      'فسیل فقط از استخوان جانوران ساخته می‌شود',
+      'فسیل‌ها اطلاعاتی دربارهٔ شرایط محیطی گذشتهٔ زمین به ما می‌دهند',
+      'فسیل‌ها را فقط در سنگ‌های آذرین می‌توان یافت',
+      'همهٔ جانداران گذشته حتماً به فسیل تبدیل شده‌اند'
+    ],
+    answer:1
+  },
+  {
+    chapter:'فصل ۷',
+    text:'مهم‌ترین شرط برای تشکیل فسیل از بقایای یک جاندار کدام است؟',
+    options:[
+      'دسترسی سریع جاندار به اکسیژن فراوان',
+      'دفن سریع بقایا در رسوبات و محافظت از تجزیه‌کننده‌ها',
+      'قرار گرفتن بقایا در معرض نور شدید خورشید',
+      'وجود فشار و دمای بسیار بالا در محیط'
+    ],
+    answer:1
+  },
+  /* ---------- ترکیبی ۱: نمودار سرعت-زمان (تک‌مقداری) ---------- */
+  {
+    chapter:'فصل ۴ و ۵',
+    text:'نمودار سرعت ـ زمان جسمی به جرم ۲ کیلوگرم را در نظر بگیرید. نیروی خالص وارد بر این جسم در بازهٔ ۰ تا ۲ ثانیه چند نیوتون است؟',
+    svg: GRAPH_SVG,
+    options:['۱۰','۵','۲','۲۰'],
+    answer:0
+  },
+  /* ---------- ترکیبی ۲: زمین‌شناسی و فسیل ---------- */
+  {
+    chapter:'فصل ۶ و ۷',
+    text:'در یک منطقهٔ کوهستانی، سنگ‌هایی در ارتفاع ۲۰۰۰ متری از سطح دریا یافت شده که درون آن‌ها فسیل جانداران دریایی دیده می‌شود. همچنین هر ساله زمین‌لرزه‌های متعددی در این منطقه رخ می‌دهد. کدام نتیجه‌گیری درست‌تر است؟',
+    options:[
+      'این منطقه در گذشته زیر آب بوده و در اثر حرکت ورقه‌های زمین‌ساخت بالا آمده است',
+      'این سنگ‌ها آذرین هستند و فسیل در آن‌ها تشکیل نمی‌شود',
+      'فسیل‌های دریایی با باد به این ارتفاع آورده شده‌اند',
+      'این منطقه از ابتدا خشکی بوده و هیچ تغییری نکرده است'
+    ],
+    answer:0
+  },
+  /* ---------- دشوار ۱: شیمی و محیط زیست ---------- */
+  {
+    chapter:'فصل ۲ و ۳',
+    text:'کدام‌یک از عبارت‌های زیر دربارهٔ رابطهٔ سوخت‌های فسیلی و چرخهٔ کربن درست است؟',
+    options:[
+      'سوختن سوخت‌های فسیلی کربن ذخیره‌شده در سنگ‌کره را به سرعت به هواکره برمی‌گرداند و تعادل چرخهٔ کربن را بر هم می‌زند',
+      'سوخت‌های فسیلی هیچ تأثیری بر چرخهٔ کربن ندارند',
+      'سوختن سوخت‌های فسیلی باعث کاهش کربن دی‌اکسید هوا می‌شود',
+      'چرخهٔ کربن فقط در خشکی‌ها انجام می‌شود و به سوخت‌های فسیلی ارتباطی ندارد'
+    ],
+    answer:0
+  },
+  /* ---------- دشوار ۲: حرکت و نیرو ---------- */
+  {
+    chapter:'فصل ۴ و ۵',
+    text:'خودرویی به جرم ۱۰۰۰ کیلوگرم در مدت ۵ ثانیه سرعت خود را از ۱۸ کیلومتر بر ساعت به ۷۲ کیلومتر بر ساعت می‌رساند. نیروی خالص وارد بر خودرو در این بازه چند نیوتون است؟',
+    options:['۳۰۰۰','۱۵۰۰۰','۳۰۰','۷۵۰'],
+    answer:0
+  }
+];
+
+/* =========================================================
+   متغیرهای وضعیت
+   ========================================================= */
+const TOTAL_TIME = 20 * 60;
+const state = {
+  started:false, finished:false, exits:0, left:TOTAL_TIME,
+  timerId:null, fname:'', lname:'', cls:''
+};
+let ordered = [];
+let answers = [];
+let page = 0;
+
+const $ = id => document.getElementById(id);
+function fa(n){ return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+function faTime(sec){
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return fa(String(m).padStart(2,'0')) + ':' + fa(String(s).padStart(2,'0'));
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* =========================================================
+   ثبت خروج از صفحه
+   ========================================================= */
+document.addEventListener('visibilitychange', function(){
+  if (state.started && !state.finished && document.hidden) state.exits++;
+});
+
+/* =========================================================
+   شروع آزمون
+   ========================================================= */
+$('startBtn').addEventListener('click', function(){
+  const fn = $('fname').value.trim();
+  const ln = $('lname').value.trim();
+  const cl = $('cls').value.trim();
+  if (!fn || !ln || !cl){
+    $('errMsg').textContent = 'لطفاً نام، نام خانوادگی و نام کلاس را کامل وارد کنید.';
+    return;
+  }
+  $('errMsg').textContent = '';
+  state.fname = fn; state.lname = ln; state.cls = cl; state.started = true;
+  ordered = shuffle(QUESTIONS);
+  answers = new Array(ordered.length).fill(null);
+  page = 0;
+  $('startScreen').classList.add('hidden');
+  $('quizScreen').classList.remove('hidden');
+  $('stuName').textContent = fn + ' ' + ln;
+  $('stuClass').textContent = cl;
+  renderPage();
+  updateTimerUI();
+  startTimer();
+  window.scrollTo(0, 0);
+});
+
+/* =========================================================
+   نمایش صفحهٔ فعلی
+   ========================================================= */
+function renderPage(){
+  const q = ordered[page];
+  const box = $('questions');
+  let html = '';
+  html += '<div class="q">';
+  html +=   '<div class="q-head">';
+  html +=     '<span class="q-num">سؤال ' + fa(page + 1) + ' از ' + fa(ordered.length) + '</span>';
+  html +=     '<span class="q-tag">' + q.chapter + '</span>';
+  html +=   '</div>';
+  html +=   '<p class="q-text">' + q.text + '</p>';
+  if (q.svg) html += q.svg;
+  html +=   '<div class="options">';
+  q.options.forEach(function(opt, j){
+    const checked = answers[page] === j ? ' checked' : '';
+    const sel = answers[page] === j ? ' sel' : '';
+    html += '<label class="opt' + sel + '">' +
+              '<input type="radio" name="q" value="' + j + '"' + checked + '>' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+  });
+  html +=   '</div>';
+  html += '</div>';
+  box.innerHTML = html;
+
+  box.querySelectorAll('input[type="radio"]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      const j = Number(inp.value);
+      answers[page] = j;
+      box.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('sel'); });
+      const lbl = inp.closest('.opt');
+      if (lbl) lbl.classList.add('sel');
+    });
+  });
+
+  $('prevBtn').style.visibility = page === 0 ? 'hidden' : 'visible';
+  $('nextBtn').textContent = page === ordered.length - 1 ? 'پایان آزمون' : 'سؤال بعدی';
+  $('progressBar').textContent = 'سؤال ' + fa(page + 1) + ' از ' + fa(ordered.length);
+  $('progressFill').style.width = ((page + 1) / ordered.length * 100) + '%';
+}
+
+/* =========================================================
+   دکمه‌های ناوبری
+   ========================================================= */
+$('prevBtn').addEventListener('click', function(){
+  if (page > 0){ page--; renderPage(); window.scrollTo(0, 0); }
+});
+$('nextBtn').addEventListener('click', function(){
+  if (page < ordered.length - 1){
+    page++; renderPage(); window.scrollTo(0, 0);
+  } else {
+    finish(false);
+  }
+});
+
+/* =========================================================
+   زمان‌سنج
+   ========================================================= */
+function startTimer(){
+  state.timerId = setInterval(function(){
+    state.left--;
+    updateTimerUI();
+    if (state.left <= 0){ clearInterval(state.timerId); finish(true); }
+  }, 1000);
+}
+function updateTimerUI(){
+  const t = $('timer');
+  t.textContent = faTime(Math.max(state.left, 0));
+  if (state.left <= 120) t.classList.add('warn');
+  else t.classList.remove('warn');
+}
+
+/* =========================================================
+   پایان آزمون و کارنامه
+   ========================================================= */
+function finish(autoEnded){
+  if (state.finished) return;
+  state.finished = true;
+  clearInterval(state.timerId);
+
+  let correct = 0;
+  ordered.forEach(function(q, i){
+    if (answers[i] !== null && answers[i] === q.answer) correct++;
+  });
+  const totalQuestions = ordered.length;
+  const wrong = totalQuestions - correct;
+
+  let score = (correct * 2) - (wrong * 2) - (state.exits * 2);
+  if (score < 0) score = 0;
+  if (score > 20) score = 20;
+
+  const usedTime = TOTAL_TIME - Math.max(state.left, 0);
+
+  $('quizScreen').classList.add('hidden');
+  $('resultScreen').classList.remove('hidden');
+
+  $('rName').textContent = state.fname + ' ' + state.lname;
+  $('rClass').textContent = state.cls;
+  $('rTime').textContent = faTime(usedTime);
+  $('rExit').textContent = fa(state.exits) + ' بار';
+  $('rScore').textContent = fa(score) + ' از ۲۰';
+  $('finalScore').textContent = fa(score);
+
+  let note = '';
+  if (autoEnded) note += '<b>زمان آزمون به پایان رسید.</b><br>';
+  note += 'شما در طول آزمون <b>' + fa(state.exits) + ' بار</b> از صفحهٔ آزمون خارج شدید.';
+  $('rNote').innerHTML = note;
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
